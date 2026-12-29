@@ -36,7 +36,7 @@ export function HabitEditor({ habit, isNew, categories, onClose }: { habit: Habi
     update((s) => ({ ...s, habits: s.habits.filter((h) => h.id !== habit.id) }))
     onClose()
   }
-  const label = 'mb-1.5 block text-[15px] font-medium'
+  const label = 'mb-1.5 block text-body font-medium'
 
   return (
     <Sheet title={isNew ? 'New habit' : 'Edit habit'} onClose={onClose}>
@@ -71,7 +71,7 @@ export function HabitEditor({ habit, isNew, categories, onClose }: { habit: Habi
                   <button
                     key={d} type="button" aria-pressed={on} aria-label={DAY_NAMES[d]}
                     onClick={() => set({ days: on ? draft.days.filter((x) => x !== d) : [...draft.days, d].sort() })}
-                    className={`h-11 rounded-xl text-[15px] font-medium ${on ? 'bg-good text-on-good' : 'bg-well text-soft'}`}
+                    className={`h-11 rounded-xl text-body font-medium ${on ? 'bg-ink text-page' : 'bg-well text-soft'}`}
                   >{DAY_LETTERS[d]}</button>
                 )
               })}
@@ -80,21 +80,21 @@ export function HabitEditor({ habit, isNew, categories, onClose }: { habit: Habi
         </div>
         {!isNew && (
           <div className="flex items-center justify-between border-t border-line pt-3">
-            <span className="text-[15px] font-medium">Show on the checklist</span>
+            <span className="text-body font-medium">Show on the checklist</span>
             <Switch label="Show on the checklist" checked={draft.enabled} onChange={(enabled) => set({ enabled })} />
           </div>
         )}
-        {problem && <p role="status" className="text-[15px] text-soft">{problem}</p>}
-        <button disabled={!!problem} className="min-h-[52px] rounded-2xl bg-ink text-[17px] font-semibold text-page disabled:opacity-40">{isNew ? 'Add habit' : 'Save changes'}</button>
+        {problem && <p role="status" className="text-body text-soft">{problem}</p>}
+        <button disabled={!!problem} className="min-h-[52px] rounded-2xl bg-ink text-item font-semibold text-page disabled:opacity-40">{isNew ? 'Add habit' : 'Save changes'}</button>
       </form>
       {!isNew && (
         <>
           <div className="mt-3 grid grid-cols-2 gap-2">
-            <button type="button" onClick={() => update((s) => move(s, habit.id, -1))} className="min-h-11 rounded-xl bg-well text-[15px] font-medium">Move up</button>
-            <button type="button" onClick={() => update((s) => move(s, habit.id, 1))} className="min-h-11 rounded-xl bg-well text-[15px] font-medium">Move down</button>
+            <button type="button" onClick={() => update((s) => move(s, habit.id, -1))} className="min-h-11 rounded-xl bg-well text-body font-medium">Move up</button>
+            <button type="button" onClick={() => update((s) => move(s, habit.id, 1))} className="min-h-11 rounded-xl bg-well text-body font-medium">Move down</button>
           </div>
-          {confirm && <p className="mt-4 text-[15px] text-soft">Its own statistics will go. Past daily percentages stay the same. To pause a habit instead, turn it off.</p>}
-          <button type="button" onClick={() => (confirm ? remove() : setConfirm(true))} className="mt-2 min-h-11 w-full text-[15px] font-medium text-alert">{confirm ? 'Yes, delete this habit' : 'Delete habit'}</button>
+          {confirm && <p className="mt-4 text-body text-soft">Its own statistics will go. Past daily percentages stay the same. To pause a habit instead, turn it off.</p>}
+          <button type="button" onClick={() => (confirm ? remove() : setConfirm(true))} className="mt-2 min-h-11 w-full text-body font-medium text-alert">{confirm ? 'Yes, delete this habit' : 'Delete habit'}</button>
         </>
       )}
     </Sheet>

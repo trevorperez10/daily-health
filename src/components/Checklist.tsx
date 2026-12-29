@@ -17,27 +17,27 @@ function Row({ habit, done, onToggle }: ItemProps) {
   return (
     <button
       type="button" role="checkbox" aria-checked={done} onClick={press}
-      className="flex min-h-[60px] w-full items-center gap-3.5 px-4 py-2.5 text-left transition-colors active:bg-well/60"
+      className="flex min-h-14 w-full items-center gap-3.5 px-4 py-2.5 text-left transition-colors active:bg-well/60"
     >
       <Tick pop={pop} onPopEnd={end} />
-      <span className="min-w-0 flex-1">
-        <span className={`block text-[17px] leading-snug wrap-anywhere transition-colors ${done ? 'text-soft' : 'font-medium'}`}>{habit.name}</span>
-        {habit.target && <span className="block text-sm text-soft">{habit.target}</span>}
-      </span>
+      <span className={`min-w-0 flex-1 text-item wrap-anywhere transition-colors ${done ? 'text-soft' : 'font-medium'}`}>{habit.name}</span>
+      {habit.target && <span className="max-w-[45%] text-right text-body text-soft tabular-nums wrap-anywhere">{habit.target}</span>}
     </button>
   )
 }
 
-function Bottle({ full }: { full: boolean }) {
-  const body = 'M11 9.5h10v3.2c0 3 5 3.6 5 9V42c0 3-1.6 4.6-4.6 4.6H10.6C7.6 46.6 6 45 6 42V21.7c0-5.4 5-6 5-9z'
+/** The bottle is the checkbox: its number gives way to a tick as it fills. */
+function Bottle({ number }: { number: string }) {
+  const body = 'M15 13h14v3.5C29 22 38 24 38 34v37c0 6-3.5 9.5-9.5 9.5h-13C9.5 80.5 6 77 6 71V34c0-10 9-12 9-17.5z'
   return (
-    <svg viewBox="0 0 32 49" className="h-[50px]" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 44 83" className="h-[92px]" fill="none" aria-hidden="true">
       <clipPath id="bottle-body"><path d={body} /></clipPath>
-      <g clipPath="url(#bottle-body)">
-        <rect className="level" x="4" y="13" width="24" height="36" fill="var(--good)" style={{ transform: `translateY(${full ? 0 : 38}px)` }} />
-      </g>
-      <path d={body} stroke={full ? 'var(--good)' : 'var(--soft)'} strokeWidth="1.6" />
-      <rect x="10" y="2.5" width="12" height="5" rx="1.6" stroke={full ? 'var(--good)' : 'var(--soft)'} strokeWidth="1.6" />
+      <path d={body} fill="var(--page)" />
+      <g clipPath="url(#bottle-body)"><rect className="level" x="4" y="12" width="36" height="70" fill="var(--good)" /></g>
+      <path className="glass" d={body} strokeWidth="1.5" />
+      <rect className="glass cap" x="14.5" y="2.5" width="15" height="7" rx="2.2" strokeWidth="1.5" />
+      <text className="digit font-number" x="22" y="59" textAnchor="middle" fontSize="19" fontWeight="600" fill="var(--soft)">{number}</text>
+      <path className="mark late" d="M14.5 53l5.4 5.4L30 46.6" stroke="var(--on-good)" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
@@ -48,11 +48,11 @@ function Tile({ habit, done, onToggle, number, bottle }: ItemProps & { number: s
   return (
     <button
       type="button" role="checkbox" aria-checked={done} aria-label={habit.name} onClick={press}
-      className={`flex flex-col items-center gap-2 rounded-2xl border py-3 transition-colors ${done ? 'border-good/30 bg-good-wash' : 'border-line active:bg-well/60'}`}
+      className="grid min-h-16 justify-items-center gap-1.5 rounded-2xl py-2 transition-colors active:bg-well/60"
     >
-      {bottle && <Bottle full={done} />}
-      <span className={`text-[15px] font-medium tabular-nums ${done ? 'text-soft' : ''}`}>#{number}</span>
-      <Tick pop={pop} onPopEnd={end} />
+      {bottle
+        ? <span className={pop ? 'pop' : ''} onAnimationEnd={end}><Bottle number={number} /></span>
+        : <><Tick pop={pop} onPopEnd={end} /><span className="font-number text-body text-soft tabular-nums">{number}</span></>}
     </button>
   )
 }
@@ -88,17 +88,20 @@ export function Checklist({ day }: { day: string }) {
         const bottles = habits.every((h) => /bottle/i.test(h.name))
         return (
           <section key={category} aria-label={category}>
-            <div className="mb-2 flex items-baseline justify-between gap-3 px-1">
-              <h2 className="text-[17px] font-semibold tracking-tight wrap-anywhere">{category}</h2>
-              <span className={`shrink-0 text-[15px] tabular-nums ${count === habits.length ? 'font-medium text-good' : 'text-soft'}`}>
-                {count}/{habits.length}{bottles && ' bottles'}
-              </span>
+            <div className="mb-2 flex items-baseline justify-between gap-3 px-4">
+              <h2 className="text-body font-semibold text-soft wrap-anywhere">{category}</h2>
+              {/* With a single habit the tick already says it. */}
+              {habits.length > 1 && (
+                <span className={`shrink-0 text-body tabular-nums ${count === habits.length ? 'font-semibold text-good' : 'text-soft'}`}>
+                  {count} of {habits.length}{bottles && ' bottles'}
+                </span>
+              )}
             </div>
             <div className="card overflow-hidden">
               {tiles.map(([name, set]) => (
-                <div key={name} className="p-3">
-                  <p className="px-1 pb-2.5 text-[17px] font-medium">{name}</p>
-                  <div className="grid grid-cols-4 gap-2">
+                <div key={name} className="px-3 py-3">
+                  {!(bottles && tiles.length === 1 && !rows.length) && <p className="px-1 pb-1 text-item font-medium">{name}</p>}
+                  <div className="grid grid-cols-4">
                     {set.map((h) => <Tile key={h.id} {...props(h)} number={h.name.match(NUMBERED)![2]} bottle={/bottle/i.test(name)} />)}
                   </div>
                 </div>

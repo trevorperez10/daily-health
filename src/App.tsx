@@ -45,15 +45,15 @@ export default function App() {
   return (
     <div className="font-sans text-ink">
       <main className="mx-auto max-w-[560px] px-4 pt-[calc(env(safe-area-inset-top)+20px)] pb-[calc(env(safe-area-inset-bottom)+104px)]">
-        {saveFailed && <p role="alert" className="card mb-4 p-4 text-[15px] text-alert">This browser isn't letting the app save, so changes will be lost when you close it. Turn off Private Browsing or free up some storage.</p>}
+        {saveFailed && <p role="alert" className="card mb-4 p-4 text-body text-alert">This browser isn't letting the app save, so changes will be lost when you close it. Turn off Private Browsing or free up some storage.</p>}
         <tab.Screen />
       </main>
       <nav aria-label="Main" className="fixed inset-x-0 bottom-0 border-t border-line bg-card/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl">
         <ul className="mx-auto flex max-w-[560px]">
           {TABS.map((t) => (
             <li key={t.id} className="flex-1">
-              <a href={`#${t.id}`} aria-current={t === tab ? 'page' : undefined} className={`flex min-h-[58px] flex-col items-center justify-center gap-0.5 text-[12px] font-medium ${t === tab ? 'text-good' : 'text-soft'}`}>
-                <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{t.icon}</svg>
+              <a href={`#${t.id}`} aria-current={t === tab ? 'page' : undefined} className={`flex min-h-[58px] flex-col items-center justify-center gap-0.5 text-note ${t === tab ? 'font-semibold text-ink' : 'font-medium text-soft'}`}>
+                <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth={t === tab ? 2.3 : 1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{t.icon}</svg>
                 {t.label}
               </a>
             </li>
