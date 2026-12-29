@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Daily Health</title>
+    <meta name="description" content="A private tracker for 75 Hard style challenges, with your own tasks and rules." />
+    <meta name="theme-color" content="#e9efee" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Daily Health" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <script>
+      // Set the theme before first paint so dark mode never flashes white.
+      try {
+        var t = (JSON.parse(localStorage.getItem('daily-health')) || {}).theme
+        document.documentElement.dataset.theme = t === 'dark' || t === 'light' ? t : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="./assets/index-DdJRiN0A.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-GRGbLSXj.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

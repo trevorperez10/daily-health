@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Daily Health",
+  "short_name": "Daily Health",
+  "description": "A private tracker for 75 Hard style challenges, with your own tasks and rules.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e9efee",
+  "theme_color": "#e9efee",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
