@@ -23,3 +23,7 @@ export const format = (key: string, options: Intl.DateTimeFormatOptions): string
 export const DAY_LETTERS = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
 export const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 export const EVERY_DAY = [0, 1, 2, 3, 4, 5, 6]
+
+/** Whole calendar days from `a` to `b`. Rounding absorbs clock changes. */
+export const daysApart = (a: string, b: string): number =>
+  Math.round((fromKey(b).getTime() - fromKey(a).getTime()) / 86_400_000)

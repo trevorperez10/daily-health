@@ -1,7 +1,7 @@
-import { useEffect, useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { toKey } from './dates'
 import { freshState } from './defaults'
-import { parseState, settle } from './logic'
+import { checkTimer, parseState, settle } from './logic'
 import type { AppState } from './types'
 
 const STORAGE_KEY = 'daily-health'
@@ -13,7 +13,10 @@ function read(today: string): AppState {
   try {
     text = localStorage.getItem(STORAGE_KEY)
     if (text) {
-      const saved = parseState(JSON.parse(text))
+      const raw = JSON.parse(text)
+      const saved = parseState(raw)
+      // Keep the original beside an upgraded copy, in case the upgrade ever needs redoing.
+      if (saved && raw.version === 1) localStorage.setItem(`${STORAGE_KEY}-v1`, text)
       if (saved) return saved
     }
   } catch { /* fall through to a fresh start */ }
@@ -66,6 +69,32 @@ const subscribe = (l: () => void) => {
 }
 
 export const useStore = (): Snapshot => useSyncExternalStore(subscribe, () => snapshot)
+
+/** The current time, refreshed every second while `running`, and otherwise twice a minute. */
+export function useNow(running: boolean): number {
+  const [now, setNow] = useState(Date.now)
+  useEffect(() => {
+    const tick = () => setNow(Date.now())
+    tick()
+    const timer = setInterval(tick, running ? 1000 : 30_000)
+    document.addEventListener('visibilitychange', tick)
+    return () => {
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', tick)
+    }
+  }, [running])
+  return now
+}
+
+/** Finishes a running timer's task when it reaches its goal. */
+export function useTimerWatcher() {
+  const running = !!useStore().state.timer
+  const now = useNow(running)
+  useEffect(() => {
+    const { state } = snapshot
+    if (state.timer && checkTimer(state, now) !== state) update((s) => checkTimer(s, now))
+  }, [now])
+}
 
 /** Keeps the date right while the app stays open past midnight or wakes up. */
 export function useDayWatcher() {

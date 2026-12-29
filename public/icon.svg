@@ -1,6 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path fill="#17191a" d="M0 0h512v512H0z"/>
-  <circle cx="256" cy="256" r="138" stroke="#34393a" stroke-width="38"/>
-  <path d="M256 118a138 138 0 1 1-131.2 95.4" stroke="#58b985" stroke-width="38"/>
-  <path d="M200 260l40 40 76-86" stroke="#f1f2f0" stroke-width="34"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#241f4d"/><stop offset=".55" stop-color="#a8405f"/><stop offset="1" stop-color="#ff9a5c"/></linearGradient></defs>
+  <path fill="url(#s)" d="M0 0h512v512H0z"/>
+  <path fill="#6d3560" d="M0 372l92-78 66 48 76-66 278 90v146H0z"/>
+  <path fill="#46285a" d="M20 512L282 128l230 330v54z"/>
+  <path fill="#2b1b3f" d="M282 128l230 330v54H300l34-110-40-74 30-86-46-60z"/>
+  <path fill="#fff" d="M282 128l74 106-34-10-26 34-30-36-34 34-24-20z"/>
+  <path fill="#e0b3bd" d="M282 128l74 106-34-10-26 34-18-24 10-46z"/>
+  <path fill="none" stroke="#ff6b35" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" d="M118 470c70-6 150-14 150-48s-62-36-62-70 56-34 56-62"/>
+  <path fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" d="M282 126V56"/>
+  <path fill="#ff6b35" d="M288 54l64 22-64 24z"/>
 </svg>

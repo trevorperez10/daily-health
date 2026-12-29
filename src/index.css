@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+@import '@fontsource/barlow-condensed/latin-600.css';
+@import '@fontsource/barlow-condensed/latin-700.css';
 
 @theme inline {
   --color-page: var(--page);
@@ -7,84 +9,94 @@
   --color-soft: var(--soft);
   --color-line: var(--line);
   --color-well: var(--well);
-  --color-good: var(--good);
-  --color-on-good: var(--on-good);
+  --color-raised: var(--raised);
+  --color-go: var(--go);
+  --color-on-go: var(--on-go);
   --color-alert: var(--alert);
-  --color-panel: var(--panel);
-  --color-panel-ink: var(--panel-ink);
-  --color-panel-soft: var(--panel-soft);
-  --color-panel-line: var(--panel-line);
-  --color-panel-good: var(--panel-good);
   --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
-  --font-number: ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* A trail-sign face for day numbers, titles and task names. */
+  --font-sign: 'Barlow Condensed', 'Avenir Next Condensed', 'Arial Narrow', sans-serif;
 
-  /* The type scale. The one size outside it is the streak figure on Statistics. */
   --text-note: 13px;    --text-note--line-height: 18px;
   --text-body: 15px;    --text-body--line-height: 21px;
   --text-item: 17px;    --text-item--line-height: 23px;
-  --text-heading: 20px; --text-heading--line-height: 25px;
-  --text-title: 32px;   --text-title--line-height: 38px;
-  --text-figure: 44px;  --text-figure--line-height: 46px;
+  --text-name: 22px;    --text-name--line-height: 24px;
+  --text-heading: 26px; --text-heading--line-height: 28px;
+  --text-title: 44px;   --text-title--line-height: 44px;
 }
 
 /*
- * Green means progress and nothing else; controls are drawn in ink. Each screen
- * gets at most one dark green panel, for the number that matters most there.
- * heat-0 to heat-4 shade a day from nothing done to everything done.
+ * Orange is the trail: progress through the challenge and the main action.
+ * Every other colour belongs to a task. The eight task colours all carry white text.
  */
 :root {
   color-scheme: light;
-  --page: #f6f6f3; --card: #ffffff; --ink: #17191a; --soft: #5f6566; --line: #ebebe6; --well: #ecece7;
-  --edge: #888e8b; --raised: #ffffff; --good: #2f7f56; --on-good: #ffffff; --alert: #b3372b;
-  --panel: #17352a; --panel-ink: #f3f7f4; --panel-soft: #adc4b7; --panel-line: #2f4c40; --panel-good: #7fd6a4;
-  --heat-0: #ecece7; --heat-1: #dcebe1; --heat-2: #b5d8c3; --heat-3: #86c09e; --heat-4: #2f7f56;
+  --page: #e9efee; --card: #ffffff; --ink: #10201f; --soft: #52615f; --line: #dfe7e5; --well: #dde6e4; --raised: #ffffff; --edge: #7f8d8b; --nav: #10201f;
+  --go: #ff6b35; --on-go: #260d02; --alert: #b3261e; --wash: 6%; --tint: 22%; --glyph: 0%;
+  --c-blue: #1a69c7; --c-ember: #c8431d; --c-amber: #9c5d00; --c-green: #22783f; --c-violet: #6b4bd0; --c-rose: #bf3468; --c-teal: #0c7480; --c-slate: #4b5f70;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --page: #151617; --card: #1f2122; --ink: #f1f2f0; --soft: #a0a5a5; --line: #2c2f30; --well: #2b2e2f;
-  --edge: #7b8181; --raised: #45494a; --good: #58b985; --on-good: #10201a; --alert: #f0897d;
-  --panel: #1b3529; --panel-ink: #f3f7f4; --panel-soft: #a7c0b2; --panel-line: #31503f; --panel-good: #7fd6a4;
-  --heat-0: #2b2e2f; --heat-1: #22382d; --heat-2: #2a4d3b; --heat-3: #3a7553; --heat-4: #58b985;
+  --page: #0d1617; --card: #182325; --ink: #eef4f2; --soft: #9fb0ad; --line: #253335; --well: #202e30; --raised: #3a4a4d; --edge: #6f8280; --nav: #2a3a3d;
+  --alert: #ff9a8c; --wash: 13%; --tint: 38%; --glyph: 32%;
 }
 
 html { background: var(--page); -webkit-text-size-adjust: 100%; }
 body { min-height: 100dvh; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; overscroll-behavior-y: none; }
 button, label, select { touch-action: manipulation; }
-button:not(:disabled) { cursor: pointer; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+button:not(:disabled), label { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
-.card { background: var(--card); border-radius: 20px; }
-.panel { background: var(--panel); color: var(--panel-ink); border-radius: 28px; }
-.panel :focus-visible { outline-color: var(--panel-good); }
-.field { width: 100%; min-height: 48px; padding: 0 14px; font-size: 16px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
-select.field { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23808686' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px; }
+.card { background: var(--card); border-radius: 24px; }
+.field { width: 100%; min-height: 48px; padding: 0 14px; font-size: 16px; color: var(--ink); background-color: var(--card); border: 1px solid var(--line); border-radius: 14px; appearance: none; }
+.card .field { background-color: var(--page); }
+textarea.field { padding-block: 12px; resize: none; line-height: 1.45; field-sizing: content; }
+input[type='date'].field { text-align: left; }
+input[type='date']::-webkit-date-and-time-value { text-align: left; }
+select.field { padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23808686' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px; }
+.go { min-height: 54px; padding-inline: 24px; border-radius: 999px; background: var(--go); color: var(--on-go); font: 700 22px/1 var(--font-sign); transition: transform .12s; }
+.go:active { transform: scale(.97); }
+.go:disabled { opacity: .45; }
+.quiet { min-height: 46px; padding-inline: 18px; border-radius: 999px; background: var(--well); font-size: 15px; font-weight: 600; }
 
-/* A tick: the shape fills, then the mark draws itself. */
-.tick { transition: background-color .2s ease, border-color .2s ease; }
-[aria-checked='true'] .tick { background: var(--good); border-color: var(--good); }
-.mark { stroke-dasharray: 28; stroke-dashoffset: 28; opacity: 0; transition: stroke-dashoffset .12s ease, opacity .12s; }
-[aria-checked='true'] .mark { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .3s cubic-bezier(.3, .7, .3, 1) .12s, opacity .01s .12s; }
-[aria-checked='true'] .late { transition-delay: .32s; }
-.pop { animation: pop .42s cubic-bezier(.3, 1.5, .5, 1); }
-@keyframes pop { 0% { transform: scale(.88); } 55% { transform: scale(1.08); } 100% { transform: scale(1); } }
-/* The bottle empties to just out of sight, so it can rise when ticked. */
-.level { transform: translateY(72px); }
-[aria-checked='true'] .level { transform: none; }
-.glass { stroke: var(--edge); transition: stroke .3s, fill .3s; }
-[aria-checked='true'] .glass { stroke: var(--good); }
-[aria-checked='true'] .cap { fill: var(--good); }
-.digit { transition: opacity .2s; }
-[aria-checked='true'] .digit { opacity: 0; }
-.level { transition: transform .55s cubic-bezier(.3, .9, .3, 1); }
-.arc { transition: stroke-dashoffset .5s cubic-bezier(.3, .8, .3, 1), opacity .15s; }
+/* A task's colour, plus a lighter version of it for icons on dark cards. */
+.hue { --glyph-color: color-mix(in oklab, var(--c), white var(--glyph)); }
 
-dialog { margin: auto auto 0; width: min(100%, 560px); max-width: none; max-height: 90dvh; border-radius: 24px 24px 0 0; background: var(--page); color: var(--ink); overscroll-behavior: contain; }
+/* Tiles fill from the bottom with the task's colour as it gets done. */
+.tile { position: relative; overflow: hidden; border-radius: 24px; background: color-mix(in oklab, var(--c) var(--wash), var(--card)); transition: color .25s; }
+.tile-fill { position: absolute; inset: auto 0 0; background: color-mix(in oklab, var(--c) var(--tint), var(--card)); transition: height .5s cubic-bezier(.3, .9, .3, 1), background-color .3s; }
+.tile[data-done] { color: #fff; }
+.tile[data-done] .tile-fill { background: var(--c); }
+.tile-icon { color: var(--glyph-color); transition: color .25s; }
+.tile[data-done] .tile-icon { color: #fff; }
+.tile .under { color: var(--soft); transition: color .25s; }
+.tile[data-done] .under { color: rgb(255 255 255 / .88); }
+.tile-press { transition: transform .15s; }
+.tile-press:active { transform: scale(.97); }
+.tile :focus-visible { outline-offset: -5px; }
+.tile[data-done] :focus-visible { outline-color: #fff; }
+.pop { animation: pop .45s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes pop { 0% { transform: scale(.5); } 55% { transform: scale(1.18); } 100% { transform: scale(1); } }
+
+.level { transform: translateY(72px); transition: transform .55s cubic-bezier(.3, .9, .3, 1); }
+[aria-pressed='true'] .level { transform: none; }
+
+.walked { transition: stroke-dashoffset 1s cubic-bezier(.3, .7, .2, 1); }
+.hiker { transition: transform 1s cubic-bezier(.3, .7, .2, 1); }
+.pulse { animation: pulse 2.6s ease-out infinite; }
+@keyframes pulse { 0% { transform: scale(.6); opacity: .55; } 80%, 100% { transform: scale(1.7); opacity: 0; } }
+
+dialog { margin: auto auto 0; width: min(100%, 560px); max-width: none; max-height: 90dvh; border-radius: 28px 28px 0 0; background: var(--page); color: var(--ink); overscroll-behavior: contain; }
 dialog[open] { animation: rise .28s cubic-bezier(.2, .8, .2, 1); }
-dialog::backdrop { background: rgb(0 0 0 / .45); }
+dialog::backdrop { background: rgb(4 12 13 / .6); }
 @keyframes rise { from { transform: translateY(40px); opacity: 0; } }
-@media (min-width: 640px) { dialog { margin: auto; border-radius: 24px; } }
+@media (min-width: 640px) { dialog { margin: auto; border-radius: 28px; } }
 html:has(dialog[open]) { overflow: hidden; }
 
+.confetti { position: absolute; top: -20px; width: 9px; height: 15px; border-radius: 2px; animation: fall 2.6s cubic-bezier(.3, .3, .6, 1) both; }
+@keyframes fall { to { transform: translateY(760px) rotate(var(--spin)); opacity: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+  .confetti { display: none; }
 }
